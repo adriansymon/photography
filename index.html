@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adrian Soco Photography</title>
+  <meta name="description" content="Adrian Soco Photography. Minimalist visual storytelling across DSLR, mobile, and drone photography.">
+  <meta name="author" content="Adrian Symon Soco">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://adriansymon.github.io/photography/">
+
+  <!-- Open Graph / Social Link Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Adrian Soco Photography">
+  <meta property="og:title" content="Adrian Soco Photography">
+  <meta property="og:description" content="Curated DSLR, mobile, and drone photography by Adrian Symon Soco. Explore selected works, visual series, and print licensing.">
+  <meta property="og:url" content="https://adriansymon.github.io/photography/">
+  <meta property="og:image" content="https://adriansymon.github.io/photography/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Adrian Soco Photography">
+  <meta name="twitter:description" content="Curated DSLR, mobile, and drone photography by Adrian Symon Soco.">
+  <meta name="twitter:image" content="https://adriansymon.github.io/photography/assets/og-preview.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg">
+
+  <!-- Pure Inter Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --surface-hover: rgba(245, 247, 250, 0.96);
+      --border: rgba(17, 17, 17, 0.08);
+      --border-strong: rgba(17, 17, 17, 0.18);
+      --text: #111111;
+      --text-secondary: #4a5058;
+      --text-muted: #767d87;
+      --accent: #111111;
+      --accent-hover: #2c3138;
+      --accent-contrast: #ffffff;
+      --blur: blur(18px);
+      --shadow-soft: 0 12px 34px rgba(17, 17, 17, 0.06);
+      --shadow-menu: 0 18px 44px rgba(17, 17, 17, 0.12);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      --nav-h: 76px;
+      --gutter: 12px;
+      --max-w: 1440px;
+      --reading-w: 1020px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ================= AUTO-HIDING MINIMAL HEADER ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 120;
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header.hidden {
+      transform: translateY(-100%);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 36px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Clean, borderless dark portrait icon only */
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .brand-link:hover {
+      opacity: 0.72;
+    }
+
+    .brand-portrait {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(100%) brightness(0.68) contrast(320%);
+      mix-blend-mode: multiply;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Right-side clean dropdown trigger & frosted panel */
+    .nav-dropdown-wrap {
+      position: relative;
+    }
+
+    .menu-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      transition: background 0.2s ease;
+    }
+
+    .menu-trigger:hover,
+    .menu-trigger[aria-expanded="true"] {
+      background: rgba(17, 17, 17, 0.05);
+    }
+
+    .menu-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 16px;
+    }
+
+    .menu-bars span {
+      display: block;
+      height: 1.5px;
+      width: 100%;
+      background: currentColor;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .menu-trigger[aria-expanded="true"] .menu-bars span:first-child {
+      transform: translateY(2.75px) rotate(45deg);
+    }
+
+    .menu-trigger[aria-expanded="true"] .menu-bars span:last-child {
+      transform: translateY(-2.75px) rotate(-45deg);
+    }
+
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 224px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--surface-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-menu);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .dropdown-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-panel a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .dropdown-panel a:hover {
+      background: rgba(17, 17, 17, 0.05);
+      color: var(--text);
+    }
+
+    .dropdown-panel a.active {
+      color: var(--text);
+      font-weight: 500;
+      background: rgba(17, 17, 17, 0.04);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 10px;
+    }
+
+    /* ================= MAIN VIEWS ================= */
+    main {
+      flex: 1;
+      padding-top: var(--nav-h);
+    }
+
+    .view-section {
+      display: none;
+      animation: viewFade 0.3s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: var(--gutter) clamp(16px, 3vw, 36px) 56px;
+    }
+
+    .reading-shell {
+      max-width: var(--reading-w);
+      margin: 0 auto;
+      padding: clamp(44px, 6vw, 76px) clamp(18px, 3vw, 40px) 84px;
+    }
+
+    /* ================= WORK (PLAIN FEATURED FRAME + 2-UP PHOTO GRID) ================= */
+    .lead-frame {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      min-height: 260px;
+      max-height: 74vh;
+      overflow: hidden;
+      margin-bottom: var(--gutter);
+      background: #f1f3f5;
+      cursor: pointer;
+    }
+
+    .lead-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lead-frame:hover img {
+      transform: scale(1.015);
+    }
+
+    /* Flush 2-Photo Rows Matching Talva Spacing */
+    .photo-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gutter);
+    }
+
+    .photo-row {
+      display: flex;
+      gap: var(--gutter);
+      width: 100%;
+    }
+
+    .photo-tile {
+      position: relative;
+      flex: var(--ratio) 1 0%;
+      aspect-ratio: var(--ratio);
+      overflow: hidden;
+      background: #f1f3f5;
+      cursor: pointer;
+    }
+
+    .photo-tile.single-row {
+      flex: 1 1 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 74vh;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .photo-tile:hover img {
+      transform: scale(1.018);
+    }
+
+    .tile-wm {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ================= SHARED BUTTONS & HEADINGS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-hover);
+      border-color: var(--text);
+    }
+
+    .btn-solid {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: 1px solid transparent;
+    }
+
+    .btn-solid:hover {
+      background: var(--accent-hover);
+    }
+
+    .view-intro {
+      max-width: 640px;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .page-lead {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= SERIES VIEW ================= */
+    .series-stack {
+      display: grid;
+      gap: 32px;
+    }
+
+    .series-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 16px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .series-row:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .series-media {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #f1f3f5;
+      cursor: pointer;
+    }
+
+    .series-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .series-row:hover .series-media img {
+      transform: scale(1.025);
+    }
+
+    .series-meta {
+      padding: 6px 8px;
+    }
+
+    .series-count {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .series-name {
+      font-size: 1.42rem;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      line-height: 1.22;
+    }
+
+    .series-text {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    /* ================= ABOUT VIEW ================= */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .portrait-card {
+      padding: 34px 28px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .about-portrait-img {
+      width: 136px;
+      height: auto;
+      margin: 0 auto 20px;
+      filter: grayscale(100%) brightness(0.68) contrast(320%);
+      mix-blend-mode: multiply;
+    }
+
+    .portrait-name {
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .portrait-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .about-story p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .gear-section {
+      margin-top: 36px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    .gear-heading {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .gear-rows {
+      display: grid;
+      gap: 12px;
+    }
+
+    .gear-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .gear-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    .gear-val {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .gear-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= CONTACT VIEW ================= */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .contact-row:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .contact-k {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .contact-v {
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .inquiry-box {
+      padding: 32px;
+      border-radius: 18px;
+    }
+
+    .inquiry-box h3 {
+      font-size: 1.22rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .inquiry-box p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--text);
+    }
+
+    .field textarea {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    /* ================= TALVA-STYLE MINIMAL FOOTER ================= */
+    .site-footer {
+      padding: 46px clamp(16px, 3vw, 36px) 54px;
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Tighter, bolder uppercase wordmark matching reference footer */
+    .footer-wordmark {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #111111;
+      line-height: 1;
+    }
+
+    /* Dark Brand Portfolio A Monogram on its own */
+    .footer-brand-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-brand-link:hover {
+      opacity: 0.68;
+      transform: translateY(-1px);
+    }
+
+    .footer-monogram {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(100%) brightness(0.62) contrast(420%);
+      mix-blend-mode: multiply;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ================= FULL-SCREEN DARK LIGHTBOX ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(8, 9, 11, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: none;
+      flex-direction: column;
+      color: #f3f4f6;
+      padding: 20px clamp(16px, 3vw, 32px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+    }
+
+    .lb-index {
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
+      color: #9ca3af;
+    }
+
+    .lb-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .lb-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 48px;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lb-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      justify-self: center;
+    }
+
+    .lb-arrow:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .lb-canvas {
+      height: 100%;
+      max-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-figure {
+      position: relative;
+      display: inline-flex;
+      max-width: 100%;
+      max-height: 70vh;
+    }
+
+    .lb-figure img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lb-watermark {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lb-footer {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lb-text {
+      max-width: 640px;
+    }
+
+    .lb-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .lb-title {
+      font-size: 1.12rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .lb-cat {
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e5e7eb;
+    }
+
+    .lb-loc {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+
+    .lb-cap {
+      font-size: 0.88rem;
+      color: #e5e7eb;
+    }
+
+    .lb-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .exif-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .exif-tag {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d1d5db;
+    }
+
+    .lb-inquire-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: #ffffff;
+      color: #111111;
+      transition: background 0.2s ease;
+    }
+
+    .lb-inquire-btn:hover {
+      background: #e5e7eb;
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.92);
+      color: #ffffff;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .series-row,
+      .about-layout,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .lead-frame {
+        aspect-ratio: 16 / 10;
+      }
+      .lb-stage {
+        grid-template-columns: 1fr;
+      }
+      .lb-arrow {
+        position: fixed;
+        top: 46%;
+        z-index: 10;
+      }
+      #lbPrev { left: 12px; }
+      #lbNext { right: 12px; }
+      .lb-right {
+        align-items: flex-start;
+      }
+      .exif-row {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .photo-row {
+        flex-direction: column;
+      }
+      .photo-tile {
+        flex: none;
+        width: 100%;
+      }
+      .gear-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .footer-wordmark {
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CLEAN AUTO-HIDING HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#work" class="brand-link" data-view-link="work" aria-label="Adrian Soco Photography Home">
+        <img id="navLogo" class="brand-portrait" src="./assets/logo.jpg" alt="Adrian Soco Photography">
+      </a>
+
+      <div class="nav-dropdown-wrap" id="navDropdownWrap">
+        <button type="button" class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="navDropdown" aria-label="Toggle navigation menu">
+          <span>Menu</span>
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <nav class="dropdown-panel" id="navDropdown" aria-label="Primary Navigation">
+          <a href="#work" data-view-link="work" class="active">Work</a>
+          <a href="#series" data-view-link="series">Series</a>
+          <a href="#about" data-view-link="about">About</a>
+          <a href="#contact" data-view-link="contact">Contact</a>
+          <span class="dropdown-divider" role="separator"></span>
+          <a href="https://adriansymon.github.io/adrian/" target="_blank" rel="noopener noreferrer">
+            <span>Brand Portfolio</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+
+    <!-- VIEW 1: WORK (PLAIN FEATURED PHOTO + 2-UP FLUSH PHOTO GRID) -->
+    <section class="view-section active" id="view-work" aria-label="Photography Gallery">
+      <div class="page-shell">
+        <figure class="lead-frame protected-photo" id="leadFrame" tabindex="0" role="button" aria-label="Open featured photograph full screen">
+          <img id="heroImg" src="./photos/hero.jpg" alt="Featured photograph by Adrian Soco Photography">
+        </figure>
+
+        <div class="photo-rows" id="photoRows"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CURATED SERIES -->
+    <section class="view-section" id="view-series" aria-label="Curated Series">
+      <div class="reading-shell">
+        <div class="view-intro">
+          <span class="eyebrow">Curated Stories</span>
+          <h1 class="page-title">Visual Series</h1>
+          <p class="page-lead">Cohesive groups of photographs arranged by place, light, and perspective. Select any story to step through its frames in full screen.</p>
+        </div>
+        <div class="series-stack" id="seriesStack"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ABOUT & FIELD KIT -->
+    <section class="view-section" id="view-about" aria-label="About Adrian Soco">
+      <div class="reading-shell">
+        <div class="about-layout">
+          <aside class="portrait-card glass">
+            <img id="aboutLogo" class="about-portrait-img" src="./assets/logo.jpg" alt="Adrian Soco portrait mark">
+            <h2 class="portrait-name">Adrian Symon Soco</h2>
+            <p class="portrait-sub">Photographer &amp; Visual Storyteller</p>
+            <a href="https://adriansymon.github.io/adrian/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;">
+              Brand Portfolio ↗
+            </a>
+          </aside>
+
+          <div>
+            <span class="eyebrow">About</span>
+            <h1 class="page-title">Quiet observation in natural light.</h1>
+            <div class="about-story">
+              <p>
+                Adrian Soco Photography is a minimalist archive of landscapes, alpine ridges, everyday streets, and aerial perspectives. The goal is simple: let patience, natural weather, and honest composition carry each frame without unnecessary distraction.
+              </p>
+              <p>
+                As a creative branch within the broader <a href="https://adriansymon.github.io/adrian/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:4px;">Adrian Symon</a> brand portfolio, this gallery brings together deliberate DSLR studies, spontaneous mobile moments, and elevated drone views.
+              </p>
+            </div>
+
+            <div class="gear-section">
+              <h2 class="gear-heading">Field Kit</h2>
+              <div class="gear-rows">
+                <div class="gear-row">
+                  <span class="gear-label">DSLR</span>
+                  <div>
+                    <div class="gear-val">DSLR Camera Body + Standard Zoom &amp; Fast Prime</div>
+                    <div class="gear-sub">Primary setup for high-altitude landscapes, portraits, and twilight detail.</div>
+                  </div>
+                </div>
+                <div class="gear-row">
+                  <span class="gear-label">Mobile</span>
+                  <div>
+                    <div class="gear-val">Flagship Smartphone (RAW / Pro Mode)</div>
+                    <div class="gear-sub">Lightweight everyday companion for trails, streets, and passing light.</div>
+                  </div>
+                </div>
+                <div class="gear-row">
+                  <span class="gear-label">Drone</span>
+                  <div>
+                    <div class="gear-val">Compact Aerial Camera System</div>
+                    <div class="gear-sub">Clean top-down geometry across coastlines, valleys, and mountain ridges.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CONTACT & LICENSING -->
+    <section class="view-section" id="view-contact" aria-label="Contact and Licensing">
+      <div class="reading-shell">
+        <div class="contact-layout">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h1 class="page-title">Prints, Licensing &amp; Collaborations</h1>
+            <p class="page-lead">
+              Available for fine-art print requests, editorial or commercial image licensing, and visual collaborations.
+            </p>
+
+            <div class="contact-list">
+              <a class="contact-row" href="mailto:engradriansymon@gmail.com">
+                <span class="contact-k">Email</span>
+                <span class="contact-v">engradriansymon@gmail.com</span>
+              </a>
+              <a class="contact-row" href="https://adriansymon.github.io/adrian/" target="_blank" rel="noopener noreferrer">
+                <span class="contact-k">Brand Portfolio</span>
+                <span class="contact-v">adriansymon.github.io/adrian ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="inquiry-box glass">
+            <h3>Licensing &amp; Prints Request</h3>
+            <p>Fill in your preferences to open a pre-addressed email inquiry directly.</p>
+            <form class="form-stack" id="inlineInquiryForm">
+              <div class="field">
+                <label for="inlinePhoto">Photograph Title (optional)</label>
+                <input id="inlinePhoto" type="text" placeholder="e.g., First Light Above the Ridge">
+              </div>
+              <div class="field">
+                <label for="inlineType">Inquiry Type</label>
+                <select id="inlineType">
+                  <option value="Fine-Art Print">Fine-Art Print</option>
+                  <option value="Commercial / Brand Licensing">Commercial / Brand Licensing</option>
+                  <option value="Editorial / Publication">Editorial / Publication</option>
+                  <option value="Collaboration / Assignment">Collaboration / Assignment</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inlineNotes">Project or Print Details</label>
+                <textarea id="inlineNotes" placeholder="Preferred print size, usage rights, or timeline..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-solid" style="width:100%; padding:12px;">Compose Inquiry Email</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= TALVA-STYLE MINIMAL FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="#work" class="footer-wordmark" data-view-link="work">ADRIAN SOCO PHOTOGRAPHY</a>
+      <a href="https://adriansymon.github.io/adrian/" target="_blank" rel="noopener noreferrer" class="footer-brand-link" aria-label="Visit Adrian Symon Brand Portfolio">
+        <img id="footerMonogram" class="footer-monogram" src="./assets/brand-icon.jpg" alt="Adrian Symon Brand Portfolio">
+      </a>
+    </div>
+  </footer>
+
+  <!-- ================= FULL-SCREEN DARK LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen photograph view">
+    <div class="lb-top">
+      <span class="lb-index" id="lbIndex">01 / 06</span>
+      <button type="button" class="lb-close" id="lbClose" aria-label="Close full screen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-stage">
+      <button type="button" class="lb-arrow" id="lbPrev" aria-label="Previous photograph">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="lb-canvas">
+        <figure class="lb-figure protected-photo">
+          <img id="lbImg" src="" alt="">
+          <span class="lb-watermark" id="lbWatermark">Adrian Soco Photography</span>
+        </figure>
+      </div>
+
+      <button type="button" class="lb-arrow" id="lbNext" aria-label="Next photograph">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-footer">
+      <div class="lb-text">
+        <div class="lb-heading">
+          <h3 class="lb-title" id="lbTitle"></h3>
+          <span class="lb-cat" id="lbCat"></span>
+        </div>
+        <div class="lb-loc" id="lbLoc"></div>
+        <p class="lb-cap" id="lbCap"></p>
+      </div>
+
+      <div class="lb-right">
+        <div class="exif-row" id="lbExif"></div>
+        <button type="button" class="lb-inquire-btn" id="lbInquireBtn">
+          Inquire About Print / License
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. SITE & WATERMARK CONFIGURATION
+       watermarkOnGrid: false keeps the wall completely plain like Talva.
+       Set to true if you also want the subtle word watermark on grid tiles.
+    ========================================================================= */
+    const CONFIG = {
+      watermarkText: 'Adrian Soco Photography',
+      watermarkOnGrid: false,
+      watermarkOnLightbox: true,
+      contactEmail: 'engradriansymon@gmail.com'
+    };
+
+    /* =========================================================================
+       2. FEATURED OPENING PHOTOGRAPH (Plain photo, opens full-screen on click)
+    ========================================================================= */
+    const FEATURED_HERO = {
+      id: 'hero-featured',
+      title: 'Light, Altitude & Quiet Perspectives',
+      category: 'dslr',
+      src: './photos/hero.jpg',
+      ratio: 16 / 9,
+      location: 'Central Mountain Range, Taiwan',
+      caption: 'Opening frame for the Adrian Soco Photography archive. Upload your lead landscape photograph to ./photos/hero.jpg.',
+      exif: {
+        camera: 'DSLR Camera',
+        lens: '24-70mm f/2.8',
+        aperture: 'f/8.0',
+        shutter: '1/320s',
+        iso: 'ISO 100'
+      }
+    };
+
+    /* =========================================================================
+       3. GALLERY PHOTOS (Paired in 2-up rows; ratios auto-adjust once real photos load)
+    ========================================================================= */
+    const PHOTOS = [
+      {
+        id: 'ridge-first-light',
+        title: 'First Light Above the Ridge',
+        category: 'dslr',
+        series: 'high-altitude',
+        src: './photos/dslr/ridge-light.jpg',
+        ratio: 1.55,
+        location: 'Central Mountain Range, Taiwan',
+        caption: 'Soft pre-dawn clouds parting just below the summit crest as warm amber light touched the shale slope.',
+        exif: {
+          camera: 'DSLR Camera',
+          lens: '24-70mm f/2.8',
+          aperture: 'f/5.6',
+          shutter: '1/250s',
+          iso: 'ISO 100'
+        }
+      },
+      {
+        id: 'rain-lanterns',
+        title: 'After the Evening Rain',
+        category: 'mobile',
+        series: 'quiet-streets',
+        src: './photos/mobile/rain-street.jpg',
+        ratio: 1.0,
+        location: 'Changhua City, Taiwan',
+        caption: 'Warm storefront reflections stretching across wet asphalt moments after a passing summer shower.',
+        exif: {
+          camera: 'Smartphone (RAW)',
+          lens: '26mm eq.',
+          aperture: 'f/1.8',
+          shutter: '1/60s',
+          iso: 'ISO 320'
+        }
+      },
+      {
+        id: 'golden-overlook',
+        title: 'Last Warmth on the Trail',
+        category: 'mobile',
+        series: 'quiet-streets',
+        src: './photos/mobile/golden-ridge.jpg',
+        ratio: 1.05,
+        location: 'Western Foothills, Taiwan',
+        caption: 'Handheld frame captured right before dusk as distant silhouettes faded into cool indigo.',
+        exif: {
+          camera: 'Smartphone (RAW)',
+          lens: '77mm eq.',
+          aperture: 'f/2.8',
+          shutter: '1/120s',
+          iso: 'ISO 160'
+        }
+      },
+      {
+        id: 'coastal-geometry',
+        title: 'Tidal Geometry',
+        category: 'drone',
+        series: 'aerial-lines',
+        src: './photos/drone/coastal-line.jpg',
+        ratio: 1.55,
+        location: 'East Coast, Taiwan',
+        caption: 'Top-down perspective showing quiet morning swells meeting dark volcanic sand in clean repeating arcs.',
+        exif: {
+          camera: 'Drone Camera',
+          lens: '24mm eq.',
+          aperture: 'f/2.8',
+          shutter: '1/640s',
+          iso: 'ISO 100'
+        }
+      },
+      {
+        id: 'pine-mist',
+        title: 'Veil Through the Pines',
+        category: 'dslr',
+        series: 'high-altitude',
+        src: './photos/dslr/forest-mist.jpg',
+        ratio: 1.5,
+        location: 'Highland Trail, Taiwan',
+        caption: 'Late afternoon fog drifting slowly between ancient conifers, isolating layers of slate and moss.',
+        exif: {
+          camera: 'DSLR Camera',
+          lens: '50mm f/1.8',
+          aperture: 'f/4.0',
+          shutter: '1/160s',
+          iso: 'ISO 200'
+        }
+      },
+      {
+        id: 'valley-canopy',
+        title: 'Emerald Switchbacks',
+        category: 'drone',
+        series: 'aerial-lines',
+        src: './photos/drone/valley-canopy.jpg',
+        ratio: 1.05,
+        location: 'Nantou Highlands, Taiwan',
+        caption: 'A narrow mountain road winding through dense mist-covered ridges far above the valley floor.',
+        exif: {
+          camera: 'Drone Camera',
+          lens: '24mm eq.',
+          aperture: 'f/2.8',
+          shutter: '1/400s',
+          iso: 'ISO 100'
+        }
+      }
+    ];
+
+    /* =========================================================================
+       4. CURATED SERIES
+    ========================================================================= */
+    const SERIES = [
+      {
+        id: 'high-altitude',
+        title: 'High-Altitude Solitude',
+        description: 'Early mornings above the timberline, quiet ridgelines, and shifting alpine weather captured on foot.',
+        cover: './photos/dslr/ridge-light.jpg'
+      },
+      {
+        id: 'aerial-lines',
+        title: 'Patterns From Above',
+        description: 'Abstract geometry, winding roads, and coastal textures revealed from a calm aerial vantage point.',
+        cover: './photos/drone/coastal-line.jpg'
+      },
+      {
+        id: 'quiet-streets',
+        title: 'Pocket Light & Everyday Frames',
+        description: 'Unstaged reflections, dusk silhouettes, and quiet corners captured lightly with a mobile camera.',
+        cover: './photos/mobile/rain-street.jpg'
+      }
+    ];
+
+    /* =========================================================================
+       5. MINIMAL PLACEHOLDER FALLBACKS (Until real files are uploaded to repo)
+    ========================================================================= */
+    function makePlaceholder(path, idx, isHero = false) {
+      const tones = [
+        ['#d7dde4', '#b4bec9', '#8b98a6'],
+        ['#cfd6de', '#9aa6b4', '#6d7b8a'],
+        ['#dce1e6', '#aeb7c2', '#828e9b'],
+        ['#cfd4da', '#8e98a4', '#646f7d']
+      ];
+      const [c1, c2, c3] = tones[idx % tones.length];
+      const safePath = String(path || '').replace(/[<>&"]/g, '');
+      const labelEl = isHero
+        ? ''
+        : `<text x="32" y="54" fill="rgba(17,17,17,0.42)" font-family="Inter, -apple-system, sans-serif" font-size="14">${safePath}</text>`;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="55%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
+            </linearGradient>
+          </defs>
+          <rect width="960" height="640" fill="url(#g)"/>
+          <path d="M0 465 L250 320 L460 415 L700 260 L960 420 L960 640 L0 640 Z" fill="rgba(17,17,17,0.14)"/>
+          <path d="M0 540 L330 415 L575 505 L810 380 L960 490 L960 640 L0 640 Z" fill="rgba(17,17,17,0.22)"/>
+          ${labelEl}
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function makePortraitFallback() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#ffffff"/><text x="40" y="51" text-anchor="middle" fill="#111111" font-family="Inter, -apple-system, sans-serif" font-size="28" font-weight="600" letter-spacing="1">AS</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function makeMonogramFallback() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffffff"/><path d="M50 12 L15 84 L29 84 L38 64 L78 44 L44 54 L50 39 L58 55 L67 51 Z" fill="#111111"/><path d="M68 55 L58 60 L66 74 L48 67 L78 84 L85 84 Z" fill="#3a3f46"/></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function bindFallback(img, path, idx, isHero = false) {
+      img.addEventListener('error', function onErr() {
+        img.removeEventListener('error', onErr);
+        img.src = makePlaceholder(path, idx, isHero);
+      });
+    }
+
+    /* =========================================================================
+       6. HEADER DROPDOWN & VIEW ROUTER (#work, #series, #about, #contact)
+    ========================================================================= */
+    const VALID_VIEWS = ['work', 'series', 'about', 'contact'];
+    const menuTrigger = document.getElementById('menuTrigger');
+    const navDropdown = document.getElementById('navDropdown');
+    const navDropdownWrap = document.getElementById('navDropdownWrap');
+
+    function setDropdown(open) {
+      navDropdown.classList.toggle('open', open);
+      menuTrigger.setAttribute('aria-expanded', String(open));
+    }
+
+    menuTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDropdown(!navDropdown.classList.contains('open'));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navDropdownWrap.contains(e.target)) {
+        setDropdown(false);
+      }
+    });
+
+    function setView(viewName, updateHash = true) {
+      const target = VALID_VIEWS.includes(viewName) ? viewName : 'work';
+
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${target}`);
+      });
+
+      document.querySelectorAll('.dropdown-panel a[data-view-link]').forEach(link => {
+        link.classList.toggle('active', link.dataset.viewLink === target);
+      });
+
+      setDropdown(false);
+
+      if (updateHash && window.location.hash !== `#${target}`) {
+        history.pushState(null, '', `#${target}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('[data-view-link]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        setView(link.dataset.viewLink);
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      setView(hash || 'work', false);
+    });
+
+    /* =========================================================================
+       7. RENDER 2-UP EQUAL-HEIGHT TALVA PHOTO ROWS & SERIES
+    ========================================================================= */
+    let lbList = [];
+    let lbIndex = 0;
+
+    const photoRows = document.getElementById('photoRows');
+    const leadFrame = document.getElementById('leadFrame');
+    const seriesStack = document.getElementById('seriesStack');
+
+    function catLabel(c) {
+      if (c === 'dslr') return 'DSLR';
+      if (c === 'mobile') return 'Mobile';
+      if (c === 'drone') return 'Drone';
+      return c;
+    }
+
+    function renderGalleryRows() {
+      photoRows.innerHTML = '';
+
+      for (let i = 0; i < PHOTOS.length; i += 2) {
+        const pair = PHOTOS.slice(i, i + 2);
+        const row = document.createElement('div');
+        row.className = 'photo-row';
+
+        pair.forEach((photo, offset) => {
+          const globalIdx = i + offset;
+          const fig = document.createElement('figure');
+          fig.className = pair.length === 1 ? 'photo-tile single-row protected-photo' : 'photo-tile protected-photo';
+          fig.style.setProperty('--ratio', photo.ratio || 1.33);
+          fig.tabIndex = 0;
+          fig.setAttribute('role', 'button');
+          fig.setAttribute('aria-label', `View ${photo.title} full screen`);
+
+          const wmHtml = CONFIG.watermarkOnGrid
+            ? `<span class="tile-wm">${CONFIG.watermarkText}</span>`
+            : '';
+
+          fig.innerHTML = `
+            <img src="${photo.src}" alt="${photo.title} by Adrian Soco Photography" loading="lazy" decoding="async">
+            ${wmHtml}
+          `;
+
+          const img = fig.querySelector('img');
+          bindFallback(img, photo.src, globalIdx, false);
+
+          // Automatically match true image aspect ratio so 2-up rows stay flush and uncropped
+          img.addEventListener('load', () => {
+            if (img.naturalWidth && img.naturalHeight && !img.src.startsWith('data:')) {
+              fig.style.setProperty('--ratio', (img.naturalWidth / img.naturalHeight).toFixed(4));
+            }
+          });
+
+          fig.addEventListener('click', () => openLightbox(PHOTOS, globalIdx));
+          fig.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(PHOTOS, globalIdx);
+            }
+          });
+
+          row.appendChild(fig);
+        });
+
+        photoRows.appendChild(row);
+      }
+    }
+
+    function renderSeries() {
+      seriesStack.innerHTML = '';
+
+      SERIES.forEach((s, idx) => {
+        const frames = PHOTOS.filter(p => p.series === s.id);
+        const row = document.createElement('article');
+        row.className = 'series-row glass';
+        row.innerHTML = `
+          <div class="series-media protected-photo">
+            <img src="${s.cover}" alt="${s.title} cover image" loading="lazy" decoding="async">
+          </div>
+          <div class="series-meta">
+            <span class="series-count">${frames.length} ${frames.length === 1 ? 'Photograph' : 'Photographs'}</span>
+            <h2 class="series-name">${s.title}</h2>
+            <p class="series-text">${s.description}</p>
+            <button type="button" class="btn btn-outline open-series-btn">View Series Full Screen</button>
+          </div>
+        `;
+
+        bindFallback(row.querySelector('img'), s.cover, idx + 1, false);
+
+        const open = () => {
+          if (frames.length) openLightbox(frames, 0);
+        };
+        row.querySelector('.series-media').addEventListener('click', open);
+        row.querySelector('.open-series-btn').addEventListener('click', open);
+
+        seriesStack.appendChild(row);
+      });
+    }
+
+    /* =========================================================================
+       8. FULL-SCREEN DARK LIGHTBOX (Keyboard + Swipe + EXIF)
+    ========================================================================= */
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbWatermark = document.getElementById('lbWatermark');
+    const lbIndexEl = document.getElementById('lbIndex');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCat = document.getElementById('lbCat');
+    const lbLoc = document.getElementById('lbLoc');
+    const lbCap = document.getElementById('lbCap');
+    const lbExif = document.getElementById('lbExif');
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function renderLightbox() {
+      const item = lbList[lbIndex];
+      if (!item) return;
+
+      lbImg.src = item.src;
+      lbImg.alt = `${item.title} by Adrian Soco Photography`;
+      lbImg.onerror = () => {
+        lbImg.onerror = null;
+        lbImg.src = makePlaceholder(item.src, lbIndex, false);
+      };
+
+      lbWatermark.textContent = CONFIG.watermarkText;
+      lbWatermark.style.display = CONFIG.watermarkOnLightbox ? 'block' : 'none';
+      lbIndexEl.textContent = `${pad(lbIndex + 1)} / ${pad(lbList.length)}`;
+      lbTitle.textContent = item.title;
+      lbCat.textContent = catLabel(item.category);
+      lbLoc.textContent = item.location || '';
+      lbCap.textContent = item.caption || '';
+
+      const exifVals = [
+        item.exif?.camera,
+        item.exif?.lens,
+        item.exif?.aperture,
+        item.exif?.shutter,
+        item.exif?.iso
+      ].filter(Boolean);
+
+      lbExif.innerHTML = exifVals.map(v => `<span class="exif-tag">${v}</span>`).join('');
+    }
+
+    function openLightbox(list, startIdx) {
+      lbList = list;
+      lbIndex = startIdx;
+      renderLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lbClose').focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      if (!lbList.length) return;
+      lbIndex = (lbIndex + delta + lbList.length) % lbList.length;
+      renderLightbox();
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Clicking Inquire jumps directly to Contact and pre-fills the photograph title
+    document.getElementById('lbInquireBtn').addEventListener('click', () => {
+      const current = lbList[lbIndex];
+      closeLightbox();
+      setView('contact');
+      if (current && current.title) {
+        document.getElementById('inlinePhoto').value = current.title;
+      }
+      document.getElementById('inlineNotes').focus();
+    });
+
+    let touchX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      touchX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      } else if (e.key === 'Escape' && navDropdown.classList.contains('open')) {
+        setDropdown(false);
+      }
+    });
+
+    leadFrame.addEventListener('click', () => openLightbox([FEATURED_HERO, ...PHOTOS], 0));
+    leadFrame.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox([FEATURED_HERO, ...PHOTOS], 0);
+      }
+    });
+
+    /* =========================================================================
+       9. AUTO-HIDING HEADER ON SCROLL
+    ========================================================================= */
+    const siteHeader = document.getElementById('siteHeader');
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+      if (navDropdown.classList.contains('open')) return;
+      const currentY = window.scrollY;
+      if (currentY > 110 && currentY > lastScrollY + 6) {
+        siteHeader.classList.add('hidden');
+      } else if (currentY < lastScrollY - 6 || currentY <= 40) {
+        siteHeader.classList.remove('hidden');
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
+
+    /* =========================================================================
+       10. CONTACT LICENSING & PRINTS FORM
+    ========================================================================= */
+    document.getElementById('inlineInquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('inlinePhoto').value.trim() || 'General Portfolio Inquiry';
+      const type = document.getElementById('inlineType').value;
+      const notes = document.getElementById('inlineNotes').value.trim();
+
+      const subject = encodeURIComponent(`[Adrian Soco Photography] ${type}: ${title}`);
+      const body = encodeURIComponent(
+        `Hello Adrian,\n\nI would like to inquire about ${type.toLowerCase()} for:\nPhotograph: ${title}\n\nDetails:\n${notes || '(Please include size, licensing scope, or timeline.)'}\n\nThank you.`
+      );
+      window.location.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${body}`;
+    });
+
+    /* =========================================================================
+       11. SUBTLE PHOTO PROTECTION & ASSET FALLBACKS
+    ========================================================================= */
+    let toastTimer;
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('.protected-photo')) {
+        e.preventDefault();
+        showToast('© Adrian Soco Photography. Use Contact for print or licensing requests.');
+      }
+    });
+
+    document.addEventListener('dragstart', (e) => {
+      if (e.target.closest('.protected-photo')) {
+        e.preventDefault();
+      }
+    });
+
+    // Fallbacks before assets are uploaded
+    bindFallback(document.getElementById('heroImg'), FEATURED_HERO.src, 0, true);
+
+    ['navLogo', 'aboutLogo'].forEach(id => {
+      const img = document.getElementById(id);
+      img.addEventListener('error', function onErr() {
+        img.removeEventListener('error', onErr);
+        img.src = makePortraitFallback();
+      });
+    });
+
+    const footerMonogram = document.getElementById('footerMonogram');
+    footerMonogram.addEventListener('error', function onErr() {
+      footerMonogram.removeEventListener('error', onErr);
+      footerMonogram.src = makeMonogramFallback();
+    });
+
+    // Boot
+    renderGalleryRows();
+    renderSeries();
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (VALID_VIEWS.includes(initialHash)) {
+      setView(initialHash, false);
+    }
+  </script>
+</body>
+</html>
